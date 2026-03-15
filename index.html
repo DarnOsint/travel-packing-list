@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Packing List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧳 Travel Packing List</h1>
+            <p class="subtitle">Smart packing list generator for any trip</p>
+        </header>
+
+        <section class="trip-form" id="tripForm">
+            <h2>Trip Details</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="destination">Destination</label>
+                    <input type="text" id="destination" placeholder="e.g. Tokyo, Japan" />
+                </div>
+                <div class="form-group">
+                    <label for="duration">Duration (days)</label>
+                    <input type="number" id="duration" min="1" max="90" value="7" />
+                </div>
+                <div class="form-group">
+                    <label for="tripType">Trip Type</label>
+                    <select id="tripType">
+                        <option value="city">🏙️ City</option>
+                        <option value="beach">🏖️ Beach</option>
+                        <option value="business">💼 Business</option>
+                        <option value="camping">⛺ Camping</option>
+                        <option value="winter">❄️ Winter</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="generateBtn">Generate Packing List</button>
+        </section>
+
+        <section class="saved-lists-section" id="savedSection">
+            <h2>Saved Lists</h2>
+            <div class="saved-lists" id="savedLists"></div>
+        </section>
+
+        <section class="packing-list-section" id="packingSection" style="display:none;">
+            <div class="list-header">
+                <h2 id="listTitle"></h2>
+                <div class="list-actions">
+                    <button class="btn btn-save" id="saveBtn">💾 Save List</button>
+                    <button class="btn btn-clear" id="clearBtn">🗑️ Clear</button>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span id="progressText">0 / 0 items packed</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="add-item-bar">
+                <select id="addCategory"></select>
+                <input type="text" id="addItemInput" placeholder="Add custom item..." />
+                <button class="btn btn-add" id="addItemBtn">+ Add</button>
+            </div>
+
+            <div class="categories" id="categoriesContainer"></div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
